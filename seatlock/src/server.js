@@ -1,6 +1,6 @@
 const { createApp } = require('./app');
 const { pool, migrate } = require('./db');
-
+require('dotenv').config();
 async function sweep() {
   // Housekeeping only: correctness never depends on this (availability already
   // ignores lapsed holds). It just flips their status so lists/history are tidy.
