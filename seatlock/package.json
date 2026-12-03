@@ -1,0 +1,23 @@
+{
+  "name": "seatlock",
+  "version": "1.0.0",
+  "description": "Booking backend for limited-capacity events: no oversell, self-releasing holds, idempotent confirms.",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "migrate": "node -e \"require('./src/db').migrate().then(()=>process.exit(0))\"",
+    "test": "node --test --test-concurrency=1 test/guarantees.test.js",
+    "seed": "node scripts/seed.js",
+    "cleanup": "node scripts/cleanup.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.26.1"
+  }
+}
