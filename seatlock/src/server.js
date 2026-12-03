@@ -14,7 +14,10 @@ async function sweep() {
   if (!process.env.JWT_SECRET) throw new Error('JWT_SECRET is not set');
   await migrate();
   const port = Number(process.env.PORT || 3000);
-  createApp().listen(port, () => console.log(`seatlock listening on :${port}`));
+
+createApp().listen(port, "0.0.0.0", () => {
+    console.log(`SeatLock running on port ${port}`);
+});
   setInterval(() => sweep().catch((e) => console.error('sweep failed', e.message)),
     Number(process.env.SWEEP_INTERVAL_MS || 5000));
 })().catch((e) => { console.error(e); process.exit(1); });
