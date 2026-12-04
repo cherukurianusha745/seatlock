@@ -14,7 +14,7 @@ The system focuses on data consistency, booking reliability, security, and accur
 
 <!-- Add your actual website screenshot in docs/images/seatlock-preview.png -->
 
-![SeatLock Application Preview](docs/images/seatlock-preview.png)
+
 
 *SeatLock – Event Booking and Seat Management Dashboard*
 
